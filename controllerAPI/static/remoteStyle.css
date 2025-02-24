@@ -1,0 +1,97 @@
+section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-center;
+    justify-content: space-evenly;
+
+    margin: 20px;
+}
+
+section {
+    /* display: inline-flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-evenly; */
+
+    margin: 20px;
+}
+
+.remote {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-evenly;
+
+    width: 30vw;
+    height: 30vw;
+
+    margin: 20px;
+}
+
+.button_direction {
+    width: 10vw;
+    height: 10vw;
+}
+
+.divider {
+    border-left: 6px solid gray;
+    height: 80vh;
+    width: 2px;
+}
+
+strong {
+    font-weight: bold;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* .robotOrder {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-evenly;
+} */
+
+p {
+    color: grey;
+}
+
+.orderInfo {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    
+    width: 15vw;
+}
+
+.nextOrder {
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-bottom: 1vw;
+    padding-top: 1vw;
+
+    background-color: lightseagreen;
+    border-color: seagreen;
+    border-width: 2px;
+    border-style: solid;
+}
+
+.currentOrder {
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-bottom: 1vw;
+    padding-top: 1vw;
+
+    background-color: lightcoral;
+    border-color: orangered;
+    border-width: 2px;
+    border-style: solid;
+}

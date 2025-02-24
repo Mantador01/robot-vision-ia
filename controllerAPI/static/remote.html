@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>remote</title>
+    <link rel="stylesheet" href="/static/remoteStyle.css">
+</head>
+<body>
+    <h1> Remote Control </h1>
+    <section>
+        <div>
+            <h1> Hunter </h1>
+            <div class="remote">
+                <button type="button" class="button_direction" value="0" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="0" name="Up"> ↑ </button>
+                <button type="button" class="button_direction" value="0" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="0" name="Left"> ←  </button>
+                <button type="button" class="button_direction" value="0" name="Stop"> 🮮  </button>
+                <button type="button" class="button_direction" value="0" name="Right"> → </button>
+                <button type="button" class="button_direction" value="0" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="0" name="Down"> ↓ </button>
+                <button type="button" class="button_direction" value="0" name="DownRight"> ↘ </button>
+            </div>
+            <div>
+                <input id="submit0" name="order" type="text" />
+                <button type="button" class="button_submit" value="0"> Submit </button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+            <h1> Thief </h1>
+            <div class="remote">
+                <button type="button" class="button_direction" value="1" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="1" name="Up"> ↑ </button>
+                <button type="button" class="button_direction" value="1" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="1" name="Left"> ←  </button>
+                <button type="button" class="button_direction" value="1" name="Stop"> 🮮  </button>
+                <button type="button" class="button_direction" value="1" name="Right"> → </button>
+                <button type="button" class="button_direction" value="1" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="1" name="Down"> ↓ </button>
+                <button type="button" class="button_direction" value="1" name="DownRight"> ↘ </button>
+            </div>
+            <div>
+                <input id="submit1" name="order" type="text" />
+                <button type="button" class="button_submit" value="1"> Submit </button>
+            </div>
+        </div>
+    </section>
+    
+</body>
+</html>
+
+<script>
+    const buttons = document.querySelectorAll('.button_direction');
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            
+            const order = button.getAttribute('name');
+            const id = button.getAttribute('value');
+
+            fetch('/order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: '{"order": "' + order + '", "id": '+ id  +'}'
+            });
+        });
+    });
+
+    const submitButtons = document.querySelectorAll('.button_submit');
+    submitButtons.forEach(submit => {
+        submit.addEventListener('click', ()=> {
+            let submitField;
+
+            const id = submit.getAttribute('value');
+            if(id == 0) {
+                submitField = document.getElementById('submit0');
+            }
+            else {
+                submitField = document.getElementById('submit1');
+            }
+
+            fetch('/order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: '{"order": "' + submitField.value + '", "id": '+ id  +'}'
+            });
+        })
+    })
+</script>

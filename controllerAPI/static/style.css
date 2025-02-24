@@ -1,0 +1,48 @@
+section {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-evenly;
+
+    margin: 20px;
+}
+
+.messageList {
+    width: 45vw;
+}
+
+.message {
+    border-left: solid;
+    border-width: 2px;
+    border-color: black;
+    background-color: lightgray;
+
+    padding-left: 20px;
+    margin-right: 20px;
+    margin-left: 20px;
+
+    flex-wrap: wrap;
+}
+
+.divider {
+    border-left: 6px solid gray;
+    height: 80vh;
+    width: 2px;
+}
+
+strong {
+    font-weight: bold;
+}
+
+h1 {
+    text-align: center;
+}
+
+.error {
+    color: red;
+}
+
+.info {
+    color: blue;
+}

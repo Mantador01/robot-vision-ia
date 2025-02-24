@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="1">
+    <title>logs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1> Logs Page </h1>
+
+    <section>
+        <div class="messageList">
+            <h1> Hunter </h1>
+            {{#logsRobot1}}
+                <div class="message">
+                    <p>
+                        <td><strong class="{{type}}">[{{type}}]</strong></td>
+                        <td>{{content}}</td>
+                    </p>
+                </div>
+            {{/logsRobot1}}
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="messageList">
+            <h1> Thief </h1>
+            {{#logsRobot2}}
+                <div class="message">
+                    <p>
+                        <td><strong class="{{type}}">[{{type}}]</strong></td>
+                        <td>{{content}}</td>
+                    </p>
+                </div>
+            {{/logsRobot2}}
+        </div>
+    </section>
+</body>
+</html>
+
+    
