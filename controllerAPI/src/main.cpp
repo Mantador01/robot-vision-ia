@@ -81,6 +81,16 @@ int main() {
         return 204;
     });
 
+    CROW_ROUTE(app, "/logs/clear").methods("DELETE"_method)
+    ([]() {
+        Database* db = Database::getInstance();
+        MessageDTO* messageDTO = db->getMessageDTO();
+
+        messageDTO->clearMessages();
+
+        return 204;
+    });
+
 //* =============================================================================
 //* Order
 //* =============================================================================
@@ -102,12 +112,27 @@ int main() {
         Database* db = Database::getInstance();
         OrderDTO* orderDTO = db->getOrderDTO();
 
-        string order = orderDTO->getCurrentOrder(id).getOrder();
+        // string order = orderDTO->getCurrentOrder(id).getOrder();
 
-        orderDTO->setCurrent(id);
+        // orderDTO->setCurrent(id);
 
         crow::json::wvalue json;
-        json["order"] = order;
+        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
+        json["nextOrder"] = orderDTO->getNextOrder(id).getOrder();
+
+        return json;
+    });
+
+    CROW_ROUTE(app, "/order/next/<int>").methods("GET"_method)
+    ([](int id) {
+        Database* db = Database::getInstance();
+        OrderDTO* orderDTO = db->getOrderDTO();
+
+        crow::json::wvalue json;
+        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
+        json["nextOrder"] = orderDTO->getNextOrder(id).getOrder();
+
+        orderDTO->setCurrent(id);
 
         return json;
     });

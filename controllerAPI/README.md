@@ -1,3 +1,17 @@
+Controller API
+===
+
+# The fuck is this shit?
+
+l'application Controller API sert de passerelle entre l'application d'analyse et traitement de décisions, et les robots. Grâce à cette API, les robots peuvent recevoir des ordres venant du reste de la chaine de commande.
+
+l'API possède aussi un client web, qui permet de visualiser des logs venant des robots, les ordres en train d'être effectuer et qui sont en attente et une remote (télécommande) qui permet de placer des ordres manuellement.
+
+# API
+> non j'ai pas fait de trucs complexes et joli, dsl, vas falloir ce contenter du pdf
+
+Voir le fichier API.pdf
+
 # How to build and run ?
 
 `mkdir build`
@@ -13,6 +27,11 @@
 (that runs the server)
 
 the server should now be running !
+
+# The API
+
+
+
 
 # Installation
 > are there things missing ?

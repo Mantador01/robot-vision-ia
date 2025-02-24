@@ -46,3 +46,16 @@ h1 {
 .info {
     color: blue;
 }
+
+.delete {
+    color: black;
+    background-color: lightcoral;
+    border-color: coral;
+
+    position: fixed;
+    bottom: 5%;
+    left: 45%;
+
+    padding-left: 0.5%;
+    padding-right: 0.5%;
+}

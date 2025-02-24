@@ -27,4 +27,9 @@ public:
             return messagesR2;
         }
     }
+
+    void clearMessages() {
+        messagesR1.clear();
+        messagesR2.clear();
+    }
 };
