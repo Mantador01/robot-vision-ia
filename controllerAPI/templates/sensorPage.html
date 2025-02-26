@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="1">
+    <title>sensors</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1> Sensors Page </h1>
+
+    <section>
+        <div class="sensorList">
+            <h1> Hunter </h1>
+            {{#sensorsR1}}
+                <div class="sensor">
+                    <p> <strong class="{{type}}">[{{sensor}}]</strong> </p> 
+                    <p> {{value}} </p>
+                </div>
+            {{/sensorsR1}}
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sensorList">
+            <h1> Thief </h1>
+            {{#sensorsR2}}
+                <div class="sensor">
+                    <p> <strong class="{{type}}">[{{sensor}}]</strong> </p> 
+                    <p> {{value}} </p>
+                </div>
+            {{/sensorsR2}}
+        </div>
+    </section>
+
+</body>
+</html>

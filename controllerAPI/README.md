@@ -108,10 +108,8 @@ sudo apt install libmstch-dev
 vcpkg install mstch
 ```
 
-## 
-
 # If all else fails
 
-link to the chatgpt chat that helped me install and use this program
+link to the chatgpt chat that helped me to install and use this program
 
 https://chatgpt.com/share/67bca19f-96e0-8004-873a-6877ae04005b

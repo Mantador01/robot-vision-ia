@@ -4,6 +4,7 @@
 #include <vector>
 #include "MessageDTO.h"
 #include "OrderDTO.h"
+#include "SensorDTO.h"
 
 class Database {
 private:
@@ -11,15 +12,18 @@ private:
 
     MessageDTO* messageDTO;
     OrderDTO* orderDTO;
+    SensorDTO* sensorDTO;
 
     Database() {
         messageDTO = new MessageDTO();
         orderDTO = new OrderDTO();
+        sensorDTO = new SensorDTO();
     }
 public:
     ~Database() {
         delete messageDTO;
         delete orderDTO;
+        delete sensorDTO;
     }
 
     static Database* getInstance() {
@@ -34,6 +38,9 @@ public:
     }
     OrderDTO* getOrderDTO() {
         return orderDTO;
+    }
+    SensorDTO* getSensorDTO() {
+        return sensorDTO;
     }
 };
 

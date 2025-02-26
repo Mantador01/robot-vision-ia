@@ -73,12 +73,16 @@ int main() {
 
         auto body = crow::json::load(req.body);
 
+        if (!body) {
+            return crow::response(400, "Invalid JSON");
+        }
+
         if(body["type"].s() == "info")
             messageDTO->addMessage(Message(std::string{body["content"].s()}, MessageType::INFO), body["id"].i());
         else
             messageDTO->addMessage(Message(std::string{body["content"].s()}, MessageType::ERROR), body["id"].i());
 
-        return 204;
+        return crow::response(204);
     });
 
     CROW_ROUTE(app, "/logs/clear").methods("DELETE"_method)
@@ -102,9 +106,13 @@ int main() {
 
         auto body = crow::json::load(req.body);
 
+        if (!body) {
+            return crow::response(400, "Invalid JSON");
+        }
+
         orderDTO->setNextOrder(Order(std::string{body["order"].s()}), body["id"].i());
 
-        return 204;
+        return crow::response(204);
     });
 
     CROW_ROUTE(app, "/order/<int>").methods("GET"_method)
@@ -137,7 +145,6 @@ int main() {
         return json;
     });
 
-
     CROW_ROUTE(app, "/client/order")
     ([]() {
         std::string view = readFile("templates/orderPage.html");
@@ -165,6 +172,70 @@ int main() {
 //* Sensor
 //* =============================================================================
 
+    CROW_ROUTE(app, "/client/sensor").methods("GET"_method)
+    ([]() {
+        Database* db = Database::getInstance();
+        SensorDTO* sensorDTO = db->getSensorDTO();
+
+        std::string view = readFile("templates/sensorPage.html");
+        mstch::map context;
+
+        mstch::array sensorsR1;
+        mstch::array sensorsR2;
+
+        for(const auto& [key, value] : sensorDTO->getSensors(0)) {
+            sensorsR1.push_back(
+                mstch::map{
+                    {"sensor", key}, 
+                    {"value", value}
+                }
+            );
+        }
+        for(const auto& [key, value] : sensorDTO->getSensors(1)) {
+            sensorsR2.push_back(
+                mstch::map{
+                    {"sensor", key}, 
+                    {"value", value}
+                }
+            );
+        }
+
+        context["sensorsR1"] = sensorsR1;
+        context["sensorsR2"] = sensorsR2;
+
+        return mstch::render(view, context);;
+    });
+
+    CROW_ROUTE(app, "/sensor/<int>").methods("GET"_method)
+    ([](int id) {
+        Database* db = Database::getInstance();
+        SensorDTO* sensorDTO = db->getSensorDTO();
+
+        crow::json::wvalue jsonData;
+        for (const auto& [key, value] : sensorDTO->getSensors(id)) {
+            jsonData[key] = value;
+        }
+
+        return jsonData;
+    });
+
+    CROW_ROUTE(app, "/sensors/<int>").methods("POST"_method)
+    ([](const crow::request& req, int id) {
+        Database* db = Database::getInstance();
+        SensorDTO* sensorDTO = db->getSensorDTO();
+
+        auto body = crow::json::load(req.body);
+
+        if (!body) {
+            return crow::response(400, "Invalid JSON");
+        }
+
+        for (auto it = body.begin(); it != body.end(); ++it) {
+            sensorDTO->setSensor(it->key(), it->s(), id);
+        }
+
+        return crow::response(204);
+    });
 
 
 //* =============================================================================
