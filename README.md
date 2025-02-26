@@ -4,8 +4,7 @@ Projet Innovant
 
 je vous laisse faire l'appel, faite un commit en mettant votre nom au README:
 
-> , Théo LABROSSE, 
-> Anthony VENET ‼️
+> , Théo LABROSSE, Anthony VENET ,
 
 
 # Objectif du projet
