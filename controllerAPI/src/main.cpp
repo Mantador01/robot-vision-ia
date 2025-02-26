@@ -68,14 +68,13 @@ int main() {
 
     CROW_ROUTE(app, "/logs").methods("POST"_method)
     ([](const crow::request& req) {
-        Database* db = Database::getInstance();
-        MessageDTO* messageDTO = db->getMessageDTO();
-
         auto body = crow::json::load(req.body);
-
         if (!body) {
             return crow::response(400, "Invalid JSON");
         }
+
+        Database* db = Database::getInstance();
+        MessageDTO* messageDTO = db->getMessageDTO();
 
         if(body["type"].s() == "info")
             messageDTO->addMessage(Message(std::string{body["content"].s()}, MessageType::INFO), body["id"].i());
@@ -99,52 +98,6 @@ int main() {
 //* Order
 //* =============================================================================
 
-    CROW_ROUTE(app, "/order").methods("POST"_method)
-    ([](const crow::request& req) {
-        Database* db = Database::getInstance();
-        OrderDTO* orderDTO = db->getOrderDTO();
-
-        auto body = crow::json::load(req.body);
-
-        if (!body) {
-            return crow::response(400, "Invalid JSON");
-        }
-
-        orderDTO->setNextOrder(Order(std::string{body["order"].s()}), body["id"].i());
-
-        return crow::response(204);
-    });
-
-    CROW_ROUTE(app, "/order/<int>").methods("GET"_method)
-    ([](int id) {
-        Database* db = Database::getInstance();
-        OrderDTO* orderDTO = db->getOrderDTO();
-
-        // string order = orderDTO->getCurrentOrder(id).getOrder();
-
-        // orderDTO->setCurrent(id);
-
-        crow::json::wvalue json;
-        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
-        json["nextOrder"] = orderDTO->getNextOrder(id).getOrder();
-
-        return json;
-    });
-
-    CROW_ROUTE(app, "/order/next/<int>").methods("GET"_method)
-    ([](int id) {
-        Database* db = Database::getInstance();
-        OrderDTO* orderDTO = db->getOrderDTO();
-
-        crow::json::wvalue json;
-        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
-        json["nextOrder"] = orderDTO->getNextOrder(id).getOrder();
-
-        orderDTO->setCurrent(id);
-
-        return json;
-    });
-
     CROW_ROUTE(app, "/client/order")
     ([]() {
         std::string view = readFile("templates/orderPage.html");
@@ -153,10 +106,13 @@ int main() {
 
         mstch::map context;
 
-        context["nextOrderR1"] = db->getOrderDTO()->getNextOrder(0).getOrder();
+        context["orderTodoR1"] = db->getOrderDTO()->getOrderTodo(0).getOrder();
         context["currentOrderR1"] = db->getOrderDTO()->getCurrentOrder(0).getOrder();
-        context["nextOrderR2"] = db->getOrderDTO()->getNextOrder(1).getOrder();
+        context["orderTodoR2"] = db->getOrderDTO()->getOrderTodo(1).getOrder();
         context["currentOrderR2"] = db->getOrderDTO()->getCurrentOrder(1).getOrder();
+
+        context["followingOrdersR1"] = db->getOrderDTO()->isRobotFollowingOrders(0);
+        context["followingOrdersR2"] = db->getOrderDTO()->isRobotFollowingOrders(1);
 
         return mstch::render(view, context);
     });
@@ -166,6 +122,47 @@ int main() {
         std::string view = readFile("static/remote.html");
 
         return view;
+    });
+
+    CROW_ROUTE(app, "/order/<int>").methods("GET"_method)
+    ([](int id) {
+        Database* db = Database::getInstance();
+        OrderDTO* orderDTO = db->getOrderDTO();
+
+        crow::json::wvalue json;
+        json["oldCurrentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
+        json["orderTodo"] = orderDTO->getOrderTodo(id).getOrder();
+
+        orderDTO->goNext(id);
+
+        return json;
+    });
+
+    CROW_ROUTE(app, "/order/no-update/<int>").methods("GET"_method)
+    ([](int id) {
+        Database* db = Database::getInstance();
+        OrderDTO* orderDTO = db->getOrderDTO();
+
+        crow::json::wvalue json;
+        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
+        json["orderTodo"] = orderDTO->getOrderTodo(id).getOrder();
+
+        return json;
+    });
+
+    CROW_ROUTE(app, "/order").methods("POST"_method)
+    ([](const crow::request& req) {
+        auto body = crow::json::load(req.body);
+        if (!body) {
+            return crow::response(400, "Invalid JSON");
+        }
+
+        Database* db = Database::getInstance();
+        OrderDTO* orderDTO = db->getOrderDTO();
+
+        orderDTO->setOrderTodo(Order(std::string{body["order"].s()}), body["id"].i());
+
+        return crow::response(204);
     });
 
 //* =============================================================================
@@ -221,14 +218,13 @@ int main() {
 
     CROW_ROUTE(app, "/sensors/<int>").methods("POST"_method)
     ([](const crow::request& req, int id) {
-        Database* db = Database::getInstance();
-        SensorDTO* sensorDTO = db->getSensorDTO();
-
         auto body = crow::json::load(req.body);
-
         if (!body) {
             return crow::response(400, "Invalid JSON");
         }
+
+        Database* db = Database::getInstance();
+        SensorDTO* sensorDTO = db->getSensorDTO();
 
         for (auto it = body.begin(); it != body.end(); ++it) {
             sensorDTO->setSensor(it->key(), it->s(), id);

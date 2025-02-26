@@ -8,23 +8,16 @@ using namespace std;
 
 class OrderDTO {
 private:
+    Order orderTodoR1;
     Order currentOrderR1;
+
+    Order orderTodoR2;
     Order currentOrderR2;
-    Order nextOrderR1;
-    Order nextOrderR2;
 
 public:
-    OrderDTO() {}
-
-    void setNextOrder(Order order, int id) {
-        cout << order.getOrder() << " " << id << endl;
-        if(id == 0) {
-            nextOrderR1 = order;
-            cout << nextOrderR1.getOrder() << endl;
-        } else {
-            nextOrderR2 = order;
-            cout << nextOrderR2.getOrder() << endl;
-        }
+    OrderDTO() {
+        orderTodoR1 = Order("STOP");
+        orderTodoR2 = Order("STOP");
     }
 
     Order getCurrentOrder(int id) {
@@ -35,21 +28,37 @@ public:
         }
     }
 
-    Order getNextOrder(int id) {
+    Order getOrderTodo(int id) {
         if(id == 0) {
-            return nextOrderR1;
+            return orderTodoR1;
         } else {
-            return nextOrderR2;
+            return orderTodoR1;
         }
     }
 
-    void setCurrent(int id) {
+    void setOrderTodo(Order order, int id) {
         if(id == 0) {
-            currentOrderR1 = nextOrderR1;
-            nextOrderR1 = Order();
+            orderTodoR1 = order;
         } else {
-            currentOrderR2 = nextOrderR2;
-            nextOrderR2 = Order();
+            orderTodoR2 = order;
+        }
+    }
+
+    Order goNext(int id) {
+        if(id == 0) {
+            currentOrderR1 = orderTodoR1;
+            return currentOrderR1;
+        } else {
+            currentOrderR2 = orderTodoR2;
+            return currentOrderR2;
+        }
+    }
+
+    bool isRobotFollowingOrders(int id) {
+        if(id == 0) {
+            return currentOrderR1.getOrder() == orderTodoR1.getOrder();
+        } else {
+            return currentOrderR2.getOrder() == orderTodoR2.getOrder();
         }
     }
 };
