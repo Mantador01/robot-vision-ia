@@ -2,8 +2,6 @@ Projet Innovant
 ===
 *2024-2025*
 
-je vous laisse faire l'appel, faite un commit en mettant votre nom au README:
-
 > Alexandre Cottier, Anthony Venet, Émilie Vernay, Pierre Manoel, Théo Labrosse
 
 

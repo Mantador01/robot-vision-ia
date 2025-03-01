@@ -26,11 +26,14 @@ Voir le fichier API.pdf
 `./CrowServer`
 (that runs the server)
 
-the server should now be running !
+the server should now be running!
+
+You can connect to it at
+`http://ip.of.this.computer:8080/`
 
 # The API
 
-
+check the API.pdf file
 
 
 # Installation
