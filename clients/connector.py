@@ -7,24 +7,24 @@ to easily send, receive and read from the API
 """
 
 class APIconnector:
-    def __init__(self, api_url : str):
+    def __init__(self, api_url):
         self.api_url = api_url
 
-    def GET(self, end_point : str):
+    def GET(self, end_point):
         """
         POST the payload to the API choosen end point
         the payload is a json file containing data to send to the API
         -> json
         """
         try:
-            response : str = requests.get(self.api_url + end_point)
+            response = requests.get(self.api_url + end_point)
             response.raise_for_status()
 
             return response.json()
         except requests.exceptions.RequestException as e:
             print("[ERROR] in " + end_point + " [GET]: ", e)
 
-    def POST(self, end_point : str, payload):
+    def POST(self, end_point, payload):
         """
         POST the payload to the API choosen end point
         the payload is a json file containing data to send to the API

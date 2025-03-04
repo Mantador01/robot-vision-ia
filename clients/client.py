@@ -1,30 +1,41 @@
 import json
 import asyncio
 from connector import APIconnector 
+from motor import motorsME
 
-def load_config(file_path : str ="config.json") -> str:
+def load_config(file_path ="config.json"):
     with open(file_path, "r") as file:
         return json.load(file)
 
 
 config = load_config()
-order : str = ""
+order = ""
 API = APIconnector(config["api_url"])
+M = motorsME()
+
+def work():
+    global order
+    while True:
+        order = API.GET("/order/0")["orderTodo"]
+        print(order)
+        M.process_order(order)
+
+print("Starting")
+M.process_order("OPEN")
+work()
+# async def control_motors():
+#     """Simulate motor control."""
+
+# async def fetch_data():
+#     """Fetch commands from the API in a loop."""
+
+# async def main():
+#     """Run both tasks concurrently."""
+#     await asyncio.gather(fetch_data(), control_motors())
 
 
-async def control_motors():
-    """Simulate motor control."""
 
-async def fetch_data():
-    """Fetch commands from the API in a loop."""
-
-async def main():
-    """Run both tasks concurrently."""
-    await asyncio.gather(fetch_data(), control_motors())
-
-
-
-print(API.GET("/order/0"))
+# print(API.GET("/order/0"))
 
 # Run the event loop
-asyncio.run(main())
+# asyncio.run(main())
