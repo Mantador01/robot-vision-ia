@@ -3,20 +3,23 @@ import asyncio
 from connector import APIconnector 
 from motor import motorsME
 
-def load_config(file_path ="config.json"):
+def load_config(file_path ="../config.json"):
     with open(file_path, "r") as file:
         return json.load(file)
 
 
 config = load_config()
-order = ""
 API = APIconnector(config["api_url"])
 M = motorsME()
+robotID = config["robot_id"]
+
+order = ""
+
 
 def work():
     global order
     while True:
-        order = API.GET("/order/0")["orderTodo"]
+        order = API.GET("/order/" + robotID)["orderTodo"]
         print(order)
         M.process_order(order)
 
