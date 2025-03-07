@@ -11,7 +11,7 @@ claw = MediumMotor(OUTPUT_C)
 
 touch_sensor = TouchSensor()
 
-# CLAW_DEGREES = 260
+# CLAW_DEGREES = 270
 
 print("go motors")
 print(claw.position)
