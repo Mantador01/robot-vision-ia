@@ -1,6 +1,5 @@
 import json
 import asyncio
-from connector import APIconnector 
 from connector import RobotWebSocketServer 
 from motor import motorsME
 
