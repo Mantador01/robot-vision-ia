@@ -1,11 +1,24 @@
 #include "crow_all.h"
 #include <mstch/mstch.hpp>
 #include <iostream>
+#include <mutex>
+#include <set>
+
 #include "model/database/Database.h"
 #include "model/database/MessageDTO.h"
 #include "model/database/OrderDTO.h"
 
 using namespace std;
+
+std::set<crow::websocket::connection*> clients;
+std::mutex clients_mutex;
+
+void broadcast(const std::string& message) {
+    std::lock_guard<std::mutex> lock(clients_mutex);
+    for (auto* client : clients) {
+        client->send_text(message);
+    }
+}
 
 std::string readFile(const std::string& filePath) {
     std::ifstream file("../" + filePath);
@@ -98,6 +111,24 @@ int main() {
 //* Order
 //* =============================================================================
 
+    //? websocket
+    // CROW_ROUTE(app, "/ws")
+    //     .websocket()
+    //     .onopen([](crow::websocket::connection& conn) {
+    //         std::lock_guard<std::mutex> lock(clients_mutex);
+    //         clients.insert(&conn);
+    //         std::cout << "New WebSocket connection! [" << clients.size() << "]\n";
+    //     })
+    //     .onclose([](crow::websocket::connection& conn, const std::string& reason) {
+    //         std::lock_guard<std::mutex> lock(clients_mutex);
+    //         clients.erase(&conn);
+    //         std::cout << "WebSocket closed: " << reason << "\n";
+    //     })
+    //     .onmessage([](crow::websocket::connection& conn, const std::string& data, bool is_binary) {
+    //         std::cout << "Received message: " << data << "\n";
+    //         // Optionally process incoming data from the client
+    //     });
+
     CROW_ROUTE(app, "/client/order")
     ([]() {
         std::string view = readFile("templates/orderPage.html");
@@ -124,6 +155,13 @@ int main() {
         return view;
     });
 
+    CROW_ROUTE(app, "/client/remoteWS")
+    ([]() {
+        std::string view = readFile("static/remoteSocket.html");
+
+        return view;
+    });
+
     CROW_ROUTE(app, "/order/<int>").methods("GET"_method)
     ([](int id) {
         Database* db = Database::getInstance();
@@ -138,17 +176,43 @@ int main() {
         return json;
     });
 
-    CROW_ROUTE(app, "/order/no-update/<int>").methods("GET"_method)
-    ([](int id) {
-        Database* db = Database::getInstance();
-        OrderDTO* orderDTO = db->getOrderDTO();
+    // CROW_ROUTE(app, "/order/no-update/<int>").methods("GET"_method)
+    // ([](int id) {
+    //     Database* db = Database::getInstance();
+    //     OrderDTO* orderDTO = db->getOrderDTO();
 
-        crow::json::wvalue json;
-        json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
-        json["orderTodo"] = orderDTO->getOrderTodo(id).getOrder();
+    //     crow::json::wvalue json;
+    //     json["currentOrder"] = orderDTO->getCurrentOrder(id).getOrder();
+    //     json["orderTodo"] = orderDTO->getOrderTodo(id).getOrder();
 
-        return json;
-    });
+    //     return json;
+    // });
+
+    // CROW_ROUTE(app, "/order").methods(crow::HTTPMethod::POST)([](const crow::request& req) {
+    //     auto body = crow::json::load(req.body);
+    //     if (!body) {
+    //         return crow::response(400, "Invalid JSON");
+    //     }
+
+    //     std::string order_data = "{\"order\": \"" + 
+    //         std::string(body["order"].s()) + "\", \"id\": " +
+    //         std::to_string(body["id"].i()) + "}";
+
+    //     /*
+    //     {
+    //         "order": "FORWARD"
+    //         "id": 0
+    //     }
+    //     */
+
+
+    //     std::cout << "New order received: " << order_data << "\n";
+
+    //     // Broadcast the order to all connected WebSocket clients
+    //     broadcast(order_data);
+
+    //     return crow::response(200, "Order received");
+    // });
 
     CROW_ROUTE(app, "/order").methods("POST"_method)
     ([](const crow::request& req) {

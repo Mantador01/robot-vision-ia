@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>remote</title>
+    <link rel="stylesheet" href="/static/remoteStyle.css">
+</head>
+<body>
+    <h1> Remote Control </h1>
+    <section>
+        <div>
+            <h1> Hunter </h1>
+            <div class="remote">
+                <button type="button" class="button_direction" value="0" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="0" name="Up"> ↑ </button>
+                <button type="button" class="button_direction" value="0" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="0" name="Left"> ←  </button>
+                <button type="button" class="button_direction" value="0" name="Stop"> 🮮  </button>
+                <button type="button" class="button_direction" value="0" name="Right"> → </button>
+                <button type="button" class="button_direction" value="0" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="0" name="Down"> ↓ </button>
+                <button type="button" class="button_direction" value="0" name="DownRight"> ↘ </button>
+            </div>
+            <div class="remote">
+                <button type="button" class="button_direction" value="0" name="CLOSE"> CLOSE </button>
+                <button type="button" class="button_direction" value="0" name="OPEN"> OPEN </button>
+            </div>
+            <div class="remote">
+                <input id="submit0" name="order" type="text" />
+                <button type="button" class="button_submit" value="0"> Submit </button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+            <h1> Thief </h1>
+            <div class="remote">
+                <button type="button" class="button_direction" value="1" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="1" name="Up"> ↑ </button>
+                <button type="button" class="button_direction" value="1" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="1" name="Left"> ←  </button>
+                <button type="button" class="button_direction" value="1" name="Stop"> 🮮  </button>
+                <button type="button" class="button_direction" value="1" name="Right"> → </button>
+                <button type="button" class="button_direction" value="1" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="1" name="Down"> ↓ </button>
+                <button type="button" class="button_direction" value="1" name="DownRight"> ↘ </button>
+            </div>
+            <div class="remote">
+                <button type="button" class="button_direction" value="1" name="TURN"> TURN </button>
+                <button type="button" class="button_direction" value="1" name="OPEN"> OPEN </button>
+            </div>
+            <div class="remote">
+                <input id="submit1" name="order" type="text" />
+                <button type="button" class="button_submit" value="1"> Submit </button>
+            </div>
+        </div>
+    </section>
+    
+</body>
+</html>
+
+<script>
+    const socket1 = new WebSocket("ws://10.42.0.42:8080");
+    const socket2 = new WebSocket("ws://10.42.0.69:8080");
+
+    socket1.onopen = () => {
+        console.log("Connected to robot 1!");
+        sendOrder("Stop", 1)
+    };
+    socket2.onopen = () => {
+        console.log("Connected to robot 2!");
+        socket.send("Stop", 2);
+    };
+
+    socket1.onmessage = (event) => {
+        console.log("Received from 1:", event.data);
+    };
+    socket2.onmessage = (event) => {
+        console.log("Received from 2:", event.data);
+    };
+
+    socket1.onerror = (error) => {
+        console.error("WebSocket 1 error:", error);
+    };
+    socket2.onerror = (error) => {
+        console.error("WebSocket 2 error:", error);
+    };
+
+    socket1.onclose = () => {
+        console.log("Disconnected from robot 1");
+    };
+    socket2.onclose = () => {
+        console.log("Disconnected from robot 2");
+    };
+
+    function sendOrder(order, id) {
+        console.log("Sending order:", order);
+        console.log("to:", id);
+        if(id == 0) {
+            if (socket1.readyState === WebSocket.OPEN) {
+                // socket1.send(JSON.stringify({order}));
+                socket1.send(order);
+            } else {
+                console.log("WebSocket of Robot 1 is not connected!");
+            }
+        }
+        else {
+            if (socket2.readyState === WebSocket.OPEN) {
+                // socket2.send(JSON.stringify({order}));
+                socket2.send(order);
+            } else {
+                console.log("WebSocket of Robot 2 is not connected!");
+            }
+        }
+    }
+
+    const buttons = document.querySelectorAll('.button_direction');
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            
+            const order = button.getAttribute('name');
+            const id = button.getAttribute('value');
+
+            console.log("HEYA")
+
+            sendOrder(order, id);
+        });
+    });
+
+    const submitButtons = document.querySelectorAll('.button_submit');
+    submitButtons.forEach(submit => {
+        submit.addEventListener('click', ()=> {
+            let submitField;
+
+            const id = submit.getAttribute('value');
+            if(id == 0) {
+                submitField = document.getElementById('submit0');
+            }
+            else {
+                submitField = document.getElementById('submit1');
+            }
+
+            sendOrder(submitField.value, id);
+        })
+    })
+</script>

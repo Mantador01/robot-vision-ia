@@ -18,6 +18,7 @@ print(claw.position)
 
 class motorsME:
     def process_order(self, order : str) -> bool :
+        print("run: ", order)
         if(order == "OPEN"):
             claw.on_to_position(100, 0)
 
@@ -45,8 +46,8 @@ class motorsME:
             right.off()
             left.off()
 
-        elif(order == "RACK_true"):
-            motor_d.on(100)
+        # elif(order == "RACK_true"):
+        #     motor_d.on(100)
         
         return True
         

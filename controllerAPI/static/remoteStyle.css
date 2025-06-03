@@ -8,8 +8,13 @@ section {
     margin: 20px;
 }
 
-section {
-    margin: 20px;
+section > div {
+    display: inline-flex;
+    flex-direction: column;
+    flex-wrap: no-wrap;
+    align-items: flex-center;
+
+    height: 60vw;
 }
 
 .remote {
