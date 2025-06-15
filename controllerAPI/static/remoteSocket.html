@@ -11,19 +11,23 @@
         <div>
             <h1> Hunter </h1>
             <div class="remote">
-                <button type="button" class="button_direction" value="0" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="0" name="UpLeft" disabled> ↖ </button>
                 <button type="button" class="button_direction" value="0" name="Up"> ↑ </button>
-                <button type="button" class="button_direction" value="0" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="0" name="UpRight" disabled> ↗ </button>
                 <button type="button" class="button_direction" value="0" name="Left"> ←  </button>
                 <button type="button" class="button_direction" value="0" name="Stop"> 🮮  </button>
                 <button type="button" class="button_direction" value="0" name="Right"> → </button>
-                <button type="button" class="button_direction" value="0" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="0" name="DownLeft" disabled> ↙ </button>
                 <button type="button" class="button_direction" value="0" name="Down"> ↓ </button>
-                <button type="button" class="button_direction" value="0" name="DownRight"> ↘ </button>
+                <button type="button" class="button_direction" value="0" name="DownRight" disabled> ↘ </button>
             </div>
             <div class="remote">
                 <button type="button" class="button_direction" value="0" name="CLOSE"> CLOSE </button>
                 <button type="button" class="button_direction" value="0" name="OPEN"> OPEN </button>
+                <button type="button" class="button_direction" value="0" name="SHOOT"> SHOOT </button>
+            </div>
+            <div class="remote">
+                <p id="sensorWebsocket1">  </p>
             </div>
             <div class="remote">
                 <input id="submit0" name="order" type="text" />
@@ -36,19 +40,22 @@
         <div>
             <h1> Thief </h1>
             <div class="remote">
-                <button type="button" class="button_direction" value="1" name="UpLeft"> ↖ </button>
+                <button type="button" class="button_direction" value="1" name="UpLeft" disabled> ↖ </button>
                 <button type="button" class="button_direction" value="1" name="Up"> ↑ </button>
-                <button type="button" class="button_direction" value="1" name="UpRight"> ↗ </button>
+                <button type="button" class="button_direction" value="1" name="UpRight" disabled> ↗ </button>
                 <button type="button" class="button_direction" value="1" name="Left"> ←  </button>
                 <button type="button" class="button_direction" value="1" name="Stop"> 🮮  </button>
                 <button type="button" class="button_direction" value="1" name="Right"> → </button>
-                <button type="button" class="button_direction" value="1" name="DownLeft"> ↙ </button>
+                <button type="button" class="button_direction" value="1" name="DownLeft" disabled> ↙ </button>
                 <button type="button" class="button_direction" value="1" name="Down"> ↓ </button>
-                <button type="button" class="button_direction" value="1" name="DownRight"> ↘ </button>
+                <button type="button" class="button_direction" value="1" name="DownRight" disabled> ↘ </button>
             </div>
             <div class="remote">
                 <button type="button" class="button_direction" value="1" name="TURN"> TURN </button>
                 <button type="button" class="button_direction" value="1" name="OPEN"> OPEN </button>
+            </div>
+            <div class="remote">
+                <p id="sensorWebsocket2">  </p>
             </div>
             <div class="remote">
                 <input id="submit1" name="order" type="text" />
@@ -61,8 +68,8 @@
 </html>
 
 <script>
-    const socket1 = new WebSocket("ws://10.42.0.42:8080");
-    const socket2 = new WebSocket("ws://10.42.0.69:8080");
+    const socket1 = new WebSocket("ws://10.42.0.69:8080");
+    const socket2 = new WebSocket("ws://10.42.0.42:8081");
 
     socket1.onopen = () => {
         console.log("Connected to robot 1!");
@@ -144,4 +151,15 @@
             sendOrder(submitField.value, id);
         })
     })
+
+    socket1.addEventListener('message', (event) => {
+        console.log('Message from server:', event.data);
+        document.getElementById("sensorWebsocket1").textContent = event.data
+        
+    });
+    socket2.addEventListener('message', (event) => {
+        console.log('Message from server:', event.data);
+        document.getElementById("sensorWebsocket2").textContent = event.data
+        
+    });
 </script>

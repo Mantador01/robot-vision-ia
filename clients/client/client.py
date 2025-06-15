@@ -1,17 +1,27 @@
 import json
 import asyncio
 from connector import RobotWebSocketServer 
-from motor import motorsME
+from motor import motorsHunter, motorsThief, motors
 
 def load_config(file_path ="../config.json"):
     with open(file_path, "r") as file:
         return json.load(file)
 
-
 config = load_config()
-M = motorsME()
-API = RobotWebSocketServer(M)
+
 robotID = config["robot_id"]
+print(robotID)
+
+M = motors()
+if(robotID == "1"):
+    print("I'm Hunter")
+    M = motorsHunter(100, 75, 300)
+if(robotID == "2"):
+    print("I'm Thief")
+    M = motorsThief(100, 100, 35, 0)
+
+print("Instantiated motor class:", type(M))
+API = RobotWebSocketServer(M)
 
 order = ""
 
@@ -27,5 +37,5 @@ def workWebsocket():
 
 print("Starting")
 M.process_order("OPEN")
-# M.process_order("Stop")
+M.process_order("Stop")
 workWebsocket()
